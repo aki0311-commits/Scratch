@@ -24,7 +24,7 @@
     document.head.append(addedViewport);
   }
   let manual = new Map(), markedArrows = new Set(), arrowOverrides = new Map();
-  const defaults = { gap: 2, firstColor: 'red', start: 'up', startRight: 'up', arrows: 'end12', counts: 'off', rhythm: 'off', ammitsu: 'off' };
+  const defaults = { gap: 2, firstColor: 'red', start: 'up', startRight: 'up', arrows: 'end12', colorMode: 'alternating', counts: 'off', rhythm: 'off', ammitsu: 'off' };
   const arrowGaps = { end4: 1, end6: 2 / 3, end8: 1 / 2, end12: 1 / 3, end16: 1 / 4, end24: 1 / 6, end32: 1 / 8 };
   let settings = { ...defaults };
   const past = [], future = [];
@@ -107,7 +107,7 @@
     <div class="history"><button data-action="ammitsu" type="button" aria-pressed="false" title="皿餡蜜：早入り上限116.7ms">皿餡蜜</button><button data-action="undo" type="button" title="ひとつ戻す">戻す</button><button data-action="redo" type="button" title="ひとつ進む">進む</button><button data-action="reset" type="button" title="変更と設定を初期状態に戻す">リセット</button></div></div>
     <div class="controls ${isDP ? 'dp' : 'sp'}">
       <label>間隔<select data-setting="gap"><option value="0.5">0.5拍</option><option value="1">1拍</option><option value="2" selected>2拍</option><option value="4">4拍</option><option value="8">8拍</option><option value="9999">なし</option></select></label>
-      <label>始点<select data-setting="firstColor"><option value="red" selected>赤→青</option><option value="blue">青→赤</option></select></label>
+      <label>色分け<select data-setting="colorMode"><option value="alternating">交互</option><option value="ending">終点で統一</option></select></label>\n      <label>始点<select data-setting="firstColor"><option value="red" selected>赤→青</option><option value="blue">青→赤</option></select></label>
       ${isDP ? '<label>矢印' + arrowSelect + '</label>' : '<label>赤向き<select data-setting="start"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label>'}
       ${isDP ? '<label class="side">1P 赤向き<select data-setting="start"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label><label class="side">2P 赤向き<select data-setting="startRight"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label>' : '<label>矢印' + arrowSelect + '</label>'}
     </div><div class="actions"><button data-action="rhythm" type="button" aria-pressed="false">変速皿 OFF</button><button data-action="counts" type="button" aria-pressed="false">枚数 OFF</button><button data-action="hide" type="button">隠す</button><button data-action="close" type="button">終了</button></div></div><button class="reopen" data-action="show" type="button" aria-label="設定を表示">表示する</button>`;
@@ -433,6 +433,20 @@
       }
       // 基準・終端ルールはそのまま、餡蜜時は移動後の間隔で自動矢印を判定する。
       const ends = arrowEndsFor(notes, arrowGaps[settings.arrows] ?? .5);
+      const endingColors = [];
+      let sectionStart = 0;
+      const sectionGap = arrowGaps[settings.arrows] ?? (1 / 3);
+      for (let i = 1; i <= notes.length; i++) {
+        const a = notes[i - 1], b = notes[i];
+        const connected = b && links.has(`${a.key}>${b.key}`);
+        const gap = b ? b.beat - (earlyShifts.get(b.img) || 0) - a.beat + (earlyShifts.get(a.img) || 0) : Infinity;
+        if (i === notes.length || (!connected && gap >= sectionGap - .001)) {
+          const redMeansUp = (side.endsWith('right') && isDP ? settings.startRight : settings.start) === 'up';
+          const endsWithPush = redMeansUp === Boolean(parities[i - 1]);
+          for (let j = sectionStart; j < i; j++) endingColors[j] = endsWithPush;
+          sectionStart = i;
+        }
+      }
       const variableRhythmOn = settings.rhythm === 'on';
       const rhythmNoteKinds = new Map();
       if (variableRhythmOn) {
@@ -539,7 +553,7 @@
         }
         hit.style.left = x + 'px';
         hit.style.top = (y - 1) + 'px';
-        hit.style.setProperty('--sc-color', parities[i] ? '#ed4e61' : (rhythmColors[rhythmNoteKinds.get(i)] || '#32aaff'));
+        hit.style.setProperty('--sc-color', settings.colorMode === 'ending' ? (endingColors[i] ? '#ed4e61' : '#32aaff') : (parities[i] ? '#ed4e61' : (rhythmColors[rhythmNoteKinds.get(i)] || '#32aaff')));
         hit.style.setProperty('--sc-height', height + 'px');
         hit.style.setProperty('--sc-line-height', Math.min(5, height) + 'px');
         hit.dataset.forced = manual.has(n.key) ? '1' : '0';
