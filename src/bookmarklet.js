@@ -82,7 +82,7 @@
     .history { display:flex; gap:3px; }
     .history button { width:auto; min-width:32px; min-height:28px; padding:3px 4px; font-size:11px; }
     .controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-    .controls.sp { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .controls.sp { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .controls.dp { grid-template-columns:repeat(6,minmax(0,1fr)); }
     .controls.dp label { grid-column:span 2; }
     .controls.dp label.side { grid-column:span 3; }
@@ -107,9 +107,8 @@
     <div class="history"><button data-action="ammitsu" type="button" aria-pressed="false" title="皿餡蜜：早入り上限116.7ms">皿餡蜜</button><button data-action="undo" type="button" title="ひとつ戻す">戻す</button><button data-action="redo" type="button" title="ひとつ進む">進む</button><button data-action="reset" type="button" title="変更と設定を初期状態に戻す">リセット</button></div></div>
     <div class="controls ${isDP ? 'dp' : 'sp'}">
       <label>間隔<select data-setting="gap"><option value="0.5">0.5拍</option><option value="1">1拍</option><option value="2" selected>2拍</option><option value="4">4拍</option><option value="8">8拍</option><option value="9999">なし</option></select></label>
-      <label>色分け<select data-setting="colorMode"><option value="alternating">交互</option><option value="ending">終点で統一</option></select></label>\n      <label>始点<select data-setting="firstColor"><option value="red" selected>赤→青</option><option value="blue">青→赤</option></select></label>
-      ${isDP ? '<label>矢印' + arrowSelect + '</label>' : '<label>赤向き<select data-setting="start"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label>'}
-      ${isDP ? '<label class="side">1P 赤向き<select data-setting="start"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label><label class="side">2P 赤向き<select data-setting="startRight"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label>' : '<label>矢印' + arrowSelect + '</label>'}
+      <label>色分け<select data-setting="colorMode"><option value="alternating">交互</option><option value="ending">終点で統一</option></select></label>
+      <label>矢印${arrowSelect}</label>
     </div><div class="actions"><button data-action="rhythm" type="button" aria-pressed="false">変速皿 OFF</button><button data-action="counts" type="button" aria-pressed="false">枚数 OFF</button><button data-action="hide" type="button">隠す</button><button data-action="close" type="button">終了</button></div></div><button class="reopen" data-action="show" type="button" aria-label="設定を表示">表示する</button>`;
   const panel = shadow.querySelector('.panel');
   const reopen = shadow.querySelector('.reopen');

@@ -82,7 +82,7 @@
     .history { display:flex; gap:3px; }
     .history button { width:auto; min-width:32px; min-height:28px; padding:3px 4px; font-size:11px; }
     .controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-    .controls.sp { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .controls.sp { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .controls.dp { grid-template-columns:repeat(6,minmax(0,1fr)); }
     .controls.dp label { grid-column:span 2; }
     .controls.dp label.side { grid-column:span 3; }
@@ -107,9 +107,8 @@
     <div class="history"><button data-action="ammitsu" type="button" aria-pressed="false" title="\u76bf\u9921\u871c\uff1a\u65e9\u5165\u308a\u4e0a\u9650116.7ms">\u76bf\u9921\u871c</button><button data-action="undo" type="button" title="\u3072\u3068\u3064\u623b\u3059">\u623b\u3059</button><button data-action="redo" type="button" title="\u3072\u3068\u3064\u9032\u3080">\u9032\u3080</button><button data-action="reset" type="button" title="\u5909\u66f4\u3068\u8a2d\u5b9a\u3092\u521d\u671f\u72b6\u614b\u306b\u623b\u3059">\u30ea\u30bb\u30c3\u30c8</button></div></div>
     <div class="controls ${isDP ? 'dp' : 'sp'}">
       <label>\u9593\u9694<select data-setting="gap"><option value="0.5">0.5\u62cd</option><option value="1">1\u62cd</option><option value="2" selected>2\u62cd</option><option value="4">4\u62cd</option><option value="8">8\u62cd</option><option value="9999">\u306a\u3057</option></select></label>
-      <label>\u8272\u5206\u3051<select data-setting="colorMode"><option value="alternating">\u4ea4\u4e92</option><option value="ending">\u7d42\u70b9\u3067\u7d71\u4e00</option></select></label>\n      <label>\u59cb\u70b9<select data-setting="firstColor"><option value="red" selected>\u8d64\u2192\u9752</option><option value="blue">\u9752\u2192\u8d64</option></select></label>
-      ${isDP ? '<label>\u77e2\u5370' + arrowSelect + '</label>' : '<label>\u8d64\u5411\u304d<select data-setting="start"><option value="up">\u62bc\u3059 \u2191</option><option value="down">\u5f15\u304f \u2193</option></select></label>'}
-      ${isDP ? '<label class="side">1P \u8d64\u5411\u304d<select data-setting="start"><option value="up">\u62bc\u3059 \u2191</option><option value="down">\u5f15\u304f \u2193</option></select></label><label class="side">2P \u8d64\u5411\u304d<select data-setting="startRight"><option value="up">\u62bc\u3059 \u2191</option><option value="down">\u5f15\u304f \u2193</option></select></label>' : '<label>\u77e2\u5370' + arrowSelect + '</label>'}
+      <label>\u8272\u5206\u3051<select data-setting="colorMode"><option value="alternating">\u4ea4\u4e92</option><option value="ending">\u7d42\u70b9\u3067\u7d71\u4e00</option></select></label>
+      <label>\u77e2\u5370${arrowSelect}</label>
     </div><div class="actions"><button data-action="rhythm" type="button" aria-pressed="false">\u5909\u901f\u76bf OFF</button><button data-action="counts" type="button" aria-pressed="false">\u679a\u6570 OFF</button><button data-action="hide" type="button">\u96a0\u3059</button><button data-action="close" type="button">\u7d42\u4e86</button></div></div><button class="reopen" data-action="show" type="button" aria-label="\u8a2d\u5b9a\u3092\u8868\u793a">\u8868\u793a\u3059\u308b</button>`;
   const panel = shadow.querySelector('.panel');
   const reopen = shadow.querySelector('.reopen');

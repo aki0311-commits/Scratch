@@ -3,8 +3,8 @@
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:16px/1.7 system-ui,-apple-system,sans-serif;background:#0b1120;color:#eff5ff}main{max-width:760px;margin:auto;padding:26px 18px 70px}header{padding:28px 23px;border-radius:22px;background:linear-gradient(130deg,#183e72,#352051);border:1px solid #5f7eb1}h1{font-size:clamp(23px,5vw,37px);line-height:1.3;margin:8px 0}.eyebrow{color:#9dd5ff;font-size:13px;letter-spacing:.1em}p{margin:12px 0}section{margin:23px 0;padding:20px;border-radius:18px;background:#182338;border:1px solid #354869}h2{font-size:19px;margin:0 0 10px}.badge{display:inline-block;padding:3px 10px;border-radius:30px;background:#286caf;font-size:13px}.blue{color:#45b4ff}.red{color:#ff677e}.button{border:0;border-radius:11px;background:#37a9f5;color:#071527;font:700 16px system-ui;padding:13px 18px;cursor:pointer;touch-action:manipulation}.button.secondary{background:#324a70;color:white}textarea{width:100%;height:84px;margin-top:10px;border:1px solid #667b9b;border-radius:10px;padding:8px;background:#0a1224;color:#bed7f5;font:12px monospace}.steps{list-style:none;padding:0;margin:12px 0}.steps li{margin:9px 0;padding-left:1.8em;text-indent:-1.8em;line-height:1.55}a{color:#8ed5ff}small,.muted{color:#b9c9e1}#status{min-height:1.6em;color:#a7f4cc}.demo{overflow-x:auto;background:#111827;border-radius:12px;padding:16px}.measures{display:flex;gap:8px;width:max-content}.measure{height:128px;width:135px;position:relative;border:1px solid #5d6c82;background:repeating-linear-gradient(to bottom,#1a2b42 0,#1a2b42 31px,#476286 32px)}.measure div{position:absolute;width:134px;height:128px;top:0;left:0}.measure img{position:absolute;width:36px;height:4px;background:#fff4;object-fit:fill}.measure img[src$="ls.gif"]{background:#e34a4a44}.measure img[src$="sm.gif"]{background:#e34a4a}.measure img[src$="r.gif"]{background:#e34a4a}.measure b{position:absolute;bottom:-29px;left:4px;color:#b9c9e1;font-size:12px}.demo{padding-bottom:42px}#source{display:none}
 </style><main><header><div class="eyebrow">TEX TAGE / SCRATCH ASSIST · PROTOTYPE</div><h1>皿の押し引きを、静止譜面でひと目に。</h1><p>TexTageの譜面上で、スクラッチ（皿）の押し引きを確認できる補助ツールです。皿を<span class="red">赤＝押し</span>・<span class="blue">青＝引き</span>に色分けし、連皿の方向や枚数を表示します。SP・DPに対応しています。</p><span class="badge">譜面データは保存・送信しません</span></header>
 <section><h2>使う機能</h2><ul class="steps">
-<li>① 「色分け」で交互表示／終点で統一を選択。終点で統一は連皿の終わりが押しなら赤、引きなら青で区間全体を表示します。区切りは矢印の設定に従います。皿を赤→青で交互に表示。始点は青→赤にも変更できます。SP・DP対応。</li>
-<li>② 初期設定は2拍以上の隙間で始点の色にリセット。赤は「押す ↑」、青は「引く ↓」。間隔と赤の向きを変更できます。DPは左右別に設定。</li>
+<li>① 「色分け」で交互表示／終点で統一を選択。終点で統一は連皿の終わりが押しなら赤、引きなら青で区間全体を表示します。区切りは矢印の設定に従います。皿を赤→青で交互に表示。SP・DP対応。</li>
+<li>② 初期設定は2拍以上の隙間で始点の色にリセット。赤は「押す ↑」、青は「引く ↓」。色がリセットされる間隔は変更できます。</li>
 <li>③ 連皿の終わりに矢印を表示。区切る隙間は4・6・8・12・16・24・32分、全皿、なしから選べます。初期値は12分です。</li>
 <li>④ 連皿の先頭をタップすると色が反転。途中の皿は矢印の付け外し、矢印自体はタップで黄色く強調できます。</li>
 <li>⑤ 「変速皿」で12分・24分・32分の青い皿を橙・紫・緑に変更。速い区間に挟まれた遅い1間隔は区切りとし、切り替わりの皿は速い方で一度だけ数えます。「枚数」は変速皿OFFなら16・24・32分の連皿をまとめて表示。ONなら16・12・24・32分を種類ごとに表示し、16分の枚数は赤枠で示します。</li>
@@ -109,7 +109,7 @@
     .history { display:flex; gap:3px; }
     .history button { width:auto; min-width:32px; min-height:28px; padding:3px 4px; font-size:11px; }
     .controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-    .controls.sp { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .controls.sp { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .controls.dp { grid-template-columns:repeat(6,minmax(0,1fr)); }
     .controls.dp label { grid-column:span 2; }
     .controls.dp label.side { grid-column:span 3; }
@@ -134,9 +134,8 @@
     <div class="history"><button data-action="ammitsu" type="button" aria-pressed="false" title="皿餡蜜：早入り上限116.7ms">皿餡蜜</button><button data-action="undo" type="button" title="ひとつ戻す">戻す</button><button data-action="redo" type="button" title="ひとつ進む">進む</button><button data-action="reset" type="button" title="変更と設定を初期状態に戻す">リセット</button></div></div>
     <div class="controls ${isDP ? 'dp' : 'sp'}">
       <label>間隔<select data-setting="gap"><option value="0.5">0.5拍</option><option value="1">1拍</option><option value="2" selected>2拍</option><option value="4">4拍</option><option value="8">8拍</option><option value="9999">なし</option></select></label>
-      <label>色分け<select data-setting="colorMode"><option value="alternating">交互</option><option value="ending">終点で統一</option></select></label>\n      <label>始点<select data-setting="firstColor"><option value="red" selected>赤→青</option><option value="blue">青→赤</option></select></label>
-      ${isDP ? '<label>矢印' + arrowSelect + '</label>' : '<label>赤向き<select data-setting="start"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label>'}
-      ${isDP ? '<label class="side">1P 赤向き<select data-setting="start"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label><label class="side">2P 赤向き<select data-setting="startRight"><option value="up">押す ↑</option><option value="down">引く ↓</option></select></label>' : '<label>矢印' + arrowSelect + '</label>'}
+      <label>色分け<select data-setting="colorMode"><option value="alternating">交互</option><option value="ending">終点で統一</option></select></label>
+      <label>矢印${arrowSelect}</label>
     </div><div class="actions"><button data-action="rhythm" type="button" aria-pressed="false">変速皿 OFF</button><button data-action="counts" type="button" aria-pressed="false">枚数 OFF</button><button data-action="hide" type="button">隠す</button><button data-action="close" type="button">終了</button></div></div><button class="reopen" data-action="show" type="button" aria-label="設定を表示">表示する</button>`;
   const panel = shadow.querySelector('.panel');
   const reopen = shadow.querySelector('.reopen');
